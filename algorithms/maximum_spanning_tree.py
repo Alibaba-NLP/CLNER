@@ -51,7 +51,6 @@ def decode_mst(energy: numpy.ndarray,
     representatives: List[Set[int]] = []
 
     for node1 in range(length):
-        original_score_matrix[node1, node1] = 0.0
         score_matrix[node1, node1] = 0.0
         representatives.append({node1})
 
@@ -340,7 +339,7 @@ def decode_mst_with_coreference(
         label_id_matrix = energy.argmax(axis=0)
         energy = energy.max(axis=0)
     else:
-        energy = energy[:length, :length]
+        energy = energy[:length, :length].copy()
         label_id_matrix = None
     # get original score matrix
     original_score_matrix = energy
